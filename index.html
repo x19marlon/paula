@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Para Paula</title>
+<meta name="description" content="Un detalle para Paula, mi amor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0b1433;
+    --navy-2: #14204a;
+    --pink: #ff7eb6;
+    --pink-soft: #ffb3d4;
+    --ivory: #fff8e7;
+    --glass: rgba(11, 20, 51, 0.5);
+    --line: rgba(255, 179, 212, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--ivory);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; }
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+  /* ---------- Intro ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    background: radial-gradient(circle at 50% 45%, rgba(255,126,182,.18), transparent 60%), var(--navy);
+    transition: opacity 1.2s ease, visibility 1.2s;
+    text-align: center; padding: 16px;
+  }
+  #intro.hide { opacity: 0; visibility: hidden; }
+  .envelope { font-size: 84px; animation: bob 2.4s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(255,126,182,.6)); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+  #intro h1 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(48px, 10vw, 88px); color: var(--pink-soft); line-height: 1.1; }
+  #intro p { opacity: .8; font-style: italic; }
+  .btn {
+    font: inherit; font-size: 20px; color: var(--navy); background: linear-gradient(135deg, var(--pink-soft), var(--ivory));
+    border: 0; border-radius: 999px; padding: 14px 34px; cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(255,126,182,.6); animation: pulse 2s infinite; font-weight: 600;
+  }
+  .btn:hover { transform: scale(1.05); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,126,182,.6); } 70% { box-shadow: 0 0 0 22px rgba(255,126,182,0); } 100% { box-shadow: 0 0 0 0 rgba(255,126,182,0); } }
+
+  /* ---------- Content ---------- */
+  main { position: relative; z-index: 1; pointer-events: none; }
+  section {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 16px; text-align: center;
+  }
+  .card, .btn, .flip, .tl-item { pointer-events: auto; }
+  .card {
+    max-width: 680px; width: 100%;
+    background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 28px; padding: 40px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .script { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--pink-soft); line-height: 1.15; }
+  .hero-name { font-size: clamp(90px, 22vw, 200px); text-shadow: 0 0 40px rgba(255,126,182,.6); }
+  .hero-sub { font-size: clamp(26px, 5vw, 40px); font-style: italic; margin-top: 4px; }
+  h2.script { font-size: clamp(46px, 9vw, 72px); margin-bottom: 18px; }
+  .scroll-hint { margin-top: 48px; opacity: .7; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; animation: bob 2.4s infinite; }
+  .big-num { font-size: clamp(80px, 18vw, 140px); font-weight: 600; color: var(--ivory); line-height: 1; text-shadow: 0 0 30px rgba(255,126,182,.55); }
+
+  .reveal { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Timeline */
+  .timeline { max-width: 640px; width: 100%; position: relative; margin-top: 10px; text-align: left; }
+  .timeline::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--pink), var(--ivory), var(--pink)); opacity: .6; }
+  .tl-item {
+    position: relative; margin: 0 0 22px 58px;
+    background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px;
+  }
+  .tl-item .ico {
+    position: absolute; left: -58px; top: 14px; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 22px;
+    background: var(--navy-2); border: 2px solid var(--pink-soft); box-shadow: 0 0 16px rgba(255,126,182,.5);
+  }
+  .tl-item h3 { font-size: 26px; color: var(--pink-soft); font-weight: 600; }
+  .tl-item p { font-size: 19px; opacity: .92; }
+  .tl-item .step { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+
+  /* Reasons */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: 900px; width: 100%; }
+  .flip { perspective: 1000px; height: 210px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .9s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+  .flip.open .flip-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    border: 1px solid var(--line);
+  }
+  .front { background: linear-gradient(145deg, rgba(255,126,182,.35), rgba(20,32,74,.75)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .front .h { font-size: 52px; }
+  .front span { font-size: 22px; font-weight: 600; }
+  .front small { opacity: .7; font-style: italic; font-size: 16px; }
+  .back { background: var(--ivory); color: var(--navy); transform: rotateY(180deg); font-size: 20px; font-style: italic; }
+
+  /* Countdown */
+  .count { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 22px 0 8px; }
+  .count div { min-width: 86px; padding: 14px 10px; border-radius: 18px; background: rgba(255,248,231,.08); border: 1px solid var(--line); }
+  .count b { display: block; font-size: 42px; line-height: 1; color: var(--ivory); }
+  .count small { font-size: 14px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+
+  .paws { font-size: 40px; letter-spacing: 10px; margin: 8px 0 14px; }
+  .dogs { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 18px 0; }
+  .dog { padding: 16px 26px; border-radius: 999px; background: rgba(255,248,231,.1); border: 1px solid var(--line); font-size: 30px; }
+  .dog b { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--pink-soft); font-size: 40px; margin-left: 6px; }
+
+  .final-text { font-size: clamp(70px, 16vw, 150px); text-shadow: 0 0 50px rgba(255,126,182,.8); }
+  .signature { margin-top: 18px; font-style: italic; opacity: .85; }
+  #finalMsg { margin-top: 26px; font-size: 24px; min-height: 40px; opacity: 0; transition: opacity 1.4s; }
+  #finalMsg.show { opacity: 1; }
+
+  .tap-tip { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 14px; opacity: .55; pointer-events: none; font-style: italic; }
+
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    .card { padding: 30px 18px; }
+    .tl-item { margin-left: 52px; padding: 14px 16px; }
+    .tl-item .ico { left: -52px; width: 40px; height: 40px; font-size: 19px; }
+    .timeline::before { left: 19px; }
+    .count div { min-width: 68px; }
+    .count b { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+    .envelope, .scroll-hint, .btn { animation: none; }
+  }
+</style>
+</head>
+<body class="locked">
+<canvas id="bg"></canvas>
+
+<div id="intro">
+  <div class="envelope">💌</div>
+  <h1>Para Paula</h1>
+  <p>Alguien que te ama mucho te dejó algo...</p>
+  <button class="btn" id="openBtn">Ábrelo, mi amor</button>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section>
+    <div class="reveal">
+      <div class="script hero-name">Paula</div>
+      <div class="hero-sub">Te amo mucho, mi amor</div>
+    </div>
+    <div class="scroll-hint">desliza ↓</div>
+  </section>
+
+  <!-- Un mes -->
+  <section>
+    <div class="card reveal">
+      <h2 class="script">Un mes contigo</h2>
+      <div class="big-num">1</div>
+      <p style="letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:18px">mes · 30 días · mil sonrisas</p>
+      <p>Apenas llevamos un mes y ya no me imagino mis días sin ti. Gracias por llegar a mi vida así, de repente, y quedarte. Este es solo el primero de muchísimos meses juntos.</p>
+    </div>
+  </section>
+
+  <!-- Primera cita -->
+  <section>
+    <h2 class="script reveal">Nuestra historia</h2>
+    <p class="reveal" style="margin-bottom:34px;max-width:560px;font-style:italic">La primera cita que no quiso terminar...</p>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="ico">☕</div>
+        <div class="step">Capítulo 1</div>
+        <h3>Café Rolo</h3>
+        <p>Ahí te vi por primera vez. Un café cualquiera que ahora es uno de mis lugares favoritos del mundo.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="ico">🎷</div>
+        <div class="step">Capítulo 2</div>
+        <h3>Fantasma</h3>
+        <p>Jazz, luces bajitas y tú. Esa noche entendí que no quería que la cita se acabara.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="ico">🌙</div>
+        <div class="step">Capítulo 3</div>
+        <h3>Te quedaste conmigo</h3>
+        <p>Nuestra primera noche juntos. Una de esas noches que se guardan para siempre.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="ico">🥐</div>
+        <div class="step">Capítulo 4</div>
+        <h3>Brunch en Masa</h3>
+        <p>Despertar y seguir contigo. Ahí supe que lo nuestro tenía algo muy especial.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="ico">🏹</div>
+        <div class="step">Capítulo 5</div>
+        <h3>Los Juegos del Hambre</h3>
+        <p>“Que la suerte esté siempre de tu lado”… aunque la mía ya la encontré: eres tú.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="ico">🏡</div>
+        <div class="step">Capítulo 6</div>
+        <h3>Te llevé a casa</h3>
+        <p>Y aunque la cita terminó ahí, lo nuestro apenas estaba empezando.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Razones -->
+  <section>
+    <h2 class="script reveal">Por qué te amo</h2>
+    <p class="reveal" style="margin-bottom:28px;font-style:italic">Toca cada corazón 💗</p>
+    <div class="grid">
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💗</div><span>Razón #1</span><small>tócame</small></div><div class="face back">Por tu sonrisa, que desde aquel café en Rolo se volvió mi lugar favorito.</div></div></div>
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💖</div><span>Razón #2</span><small>tócame</small></div><div class="face back">Porque contigo hasta el jazz suena más bonito.</div></div></div>
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💕</div><span>Razón #3</span><small>tócame</small></div><div class="face back">Porque llevamos un mes y se siente como si te conociera de toda la vida.</div></div></div>
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💓</div><span>Razón #4</span><small>tócame</small></div><div class="face back">Porque conviertes un brunch o una película en una aventura.</div></div></div>
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💞</div><span>Razón #5</span><small>tócame</small></div><div class="face back">Porque eres hermosa por fuera y todavía más por dentro.</div></div></div>
+      <div class="flip reveal"><div class="flip-inner"><div class="face front"><div class="h">💘</div><span>Razón #6</span><small>tócame</small></div><div class="face back">Por cómo amas a Jackson y a Vitto. Así de bonito es tu corazón.</div></div></div>
+    </div>
+  </section>
+
+  <!-- Perros -->
+  <section>
+    <div class="card reveal">
+      <div class="paws">🐾 🐾</div>
+      <h2 class="script">Y ellos también</h2>
+      <div class="dogs">
+        <div class="dog">🐶<b>Jackson</b></div>
+        <div class="dog">🐶<b>Vitto</b></div>
+      </div>
+      <p>Porque tú vienes con los dos mejores compañeros del mundo. Prometo quererlos, consentirlos y ganarme su cariño (con premios si hace falta).</p>
+    </div>
+  </section>
+
+  <!-- Cumpleaños -->
+  <section>
+    <div class="card reveal">
+      <h2 class="script">Tu cumpleaños</h2>
+      <p>21 de mayo · el día en que el mundo se volvió más bonito</p>
+      <div class="count" id="count">
+        <div><b id="cd-d">0</b><small>días</small></div>
+        <div><b id="cd-h">0</b><small>horas</small></div>
+        <div><b id="cd-m">0</b><small>min</small></div>
+        <div><b id="cd-s">0</b><small>seg</small></div>
+      </div>
+      <p style="font-style:italic;opacity:.85">…y ya estoy pensando cómo celebrarte. 🎂</p>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section>
+    <div class="reveal">
+      <div class="script final-text">Te amo</div>
+      <p class="signature">mi amor, más de lo que esta página puede decir</p>
+      <div style="margin-top:34px"><button class="btn" id="loveBtn">Toca aquí 💗</button></div>
+      <p id="finalMsg">Gracias por este mes tan lindo, Paula.<br/>Eres mi persona favorita. 💙🤍</p>
+    </div>
+  </section>
+</main>
+
+<div class="tap-tip">toca la pantalla para llenarla de corazones</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const isMobile = matchMedia('(max-width: 700px)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Renderer / scene ----------
+const canvas = document.getElementById('bg');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const PR = Math.min(devicePixelRatio, 2);
+renderer.setPixelRatio(PR);
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1433);
+scene.fog = new THREE.FogExp2(0x0b1433, 0.03);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 0, isMobile ? 12 : 9);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const pinkLight = new THREE.PointLight(0xff7eb6, 60, 40);
+pinkLight.position.set(4, 3, 6);
+scene.add(pinkLight);
+const ivoryLight = new THREE.DirectionalLight(0xfff8e7, 1.4);
+ivoryLight.position.set(-5, 6, 4);
+scene.add(ivoryLight);
+
+// ---------- Particle heart ----------
+const N = isMobile ? 5000 : 10000;
+const pos = new Float32Array(N * 3);
+const start = new Float32Array(N * 3);
+const rand = new Float32Array(N);
+const S = 2.1;
+let i = 0;
+while (i < N) {
+  const x = (Math.random() * 2 - 1) * 1.3;
+  const y = (Math.random() * 2 - 1) * 1.3;
+  const z = (Math.random() * 2 - 1) * 1.4;
+  const a = x * x + (9 / 4) * y * y + z * z - 1;
+  const f = a * a * a - x * x * z * z * z - (9 / 80) * y * y * z * z * z;
+  if (f <= 0 && (f > -0.04 || Math.random() < 0.18)) {
+    pos[i * 3] = x * S;
+    pos[i * 3 + 1] = z * S;
+    pos[i * 3 + 2] = y * S;
+    const r = 12 + Math.random() * 14;
+    const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    start[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    start[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+    start[i * 3 + 2] = r * Math.cos(ph);
+    rand[i] = Math.random();
+    i++;
+  }
+}
+const hg = new THREE.BufferGeometry();
+hg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+hg.setAttribute('aStart', new THREE.BufferAttribute(start, 3));
+hg.setAttribute('aRand', new THREE.BufferAttribute(rand, 1));
+
+const heartUniforms = {
+  uTime: { value: 0 },
+  uProgress: { value: 0 },
+  uBeat: { value: 0 },
+  uSize: { value: 55 * PR },
+  uColA: { value: new THREE.Color(0xff6fae) },
+  uColB: { value: new THREE.Color(0xfff8e7) },
+};
+const heartMat = new THREE.ShaderMaterial({
+  uniforms: heartUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float uTime; uniform float uProgress; uniform float uBeat; uniform float uSize;
+    attribute vec3 aStart; attribute float aRand;
+    varying float vRand;
+    void main(){
+      float p = smoothstep(0.0, 1.0, clamp(uProgress * 1.5 - aRand * 0.5, 0.0, 1.0));
+      vec3 swirl = vec3(sin(uTime*0.3 + aRand*6.28), cos(uTime*0.25 + aRand*6.28), 0.0) * (1.0 - p) * 2.0;
+      vec3 p3 = mix(aStart + swirl, position, p);
+      p3 += 0.025 * vec3(sin(uTime*2.0 + aRand*40.0), cos(uTime*1.7 + aRand*30.0), sin(uTime*1.3 + aRand*20.0));
+      p3 *= 1.0 + uBeat * 0.07 * p;
+      vec4 mv = modelViewMatrix * vec4(p3, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = uSize * (0.35 + aRand * 0.8) / -mv.z;
+      vRand = aRand;
+    }`,
+  fragmentShader: `
+    uniform vec3 uColA; uniform vec3 uColB; varying float vRand;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      if (d > 0.5) discard;
+      float a = pow(1.0 - d * 2.0, 1.8);
+      vec3 c = mix(uColA, uColB, smoothstep(0.7, 0.95, vRand));
+      gl_FragColor = vec4(c, a * 0.85);
+    }`,
+});
+const heartGroup = new THREE.Group();
+heartGroup.add(new THREE.Points(hg, heartMat));
+scene.add(heartGroup);
+
+// ---------- Stars ----------
+const SN = isMobile ? 900 : 1800;
+const sp = new Float32Array(SN * 3);
+for (let k = 0; k < SN; k++) {
+  sp[k * 3] = (Math.random() - 0.5) * 120;
+  sp[k * 3 + 1] = (Math.random() - 0.5) * 120;
+  sp[k * 3 + 2] = -Math.random() * 80 - 5;
+}
+const sg = new THREE.BufferGeometry();
+sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff8e7, size: 0.18, transparent: true, opacity: 0.8, fog: false }));
+scene.add(stars);
+
+// ---------- 3D heart mesh geometry ----------
+const shape = new THREE.Shape();
+shape.moveTo(5, 5);
+shape.bezierCurveTo(5, 5, 4, 0, 0, 0);
+shape.bezierCurveTo(-6, 0, -6, 7, -6, 7);
+shape.bezierCurveTo(-6, 11, -3, 15.4, 5, 19);
+shape.bezierCurveTo(12, 15.4, 16, 11, 16, 7);
+shape.bezierCurveTo(16, 7, 16, 0, 10, 0);
+shape.bezierCurveTo(7, 0, 5, 5, 5, 5);
+const heartGeo = new THREE.ExtrudeGeometry(shape, { depth: 4, bevelEnabled: true, bevelSegments: 6, steps: 1, bevelSize: 1.5, bevelThickness: 1.5, curveSegments: 24 });
+heartGeo.center();
+heartGeo.rotateZ(Math.PI);
+heartGeo.scale(0.05, 0.05, 0.05);
+
+const palette = [0xff7eb6, 0xff9ecb, 0xffc2dc, 0xfff8e7, 0xe84f8f];
+const mats = palette.map(c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.25, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15, emissive: c, emissiveIntensity: 0.12 }));
+
+const floaters = [];
+const FN = isMobile ? 22 : 40;
+for (let k = 0; k < FN; k++) {
+  const m = new THREE.Mesh(heartGeo, mats[k % mats.length]);
+  resetFloater(m, true);
+  scene.add(m);
+  floaters.push(m);
+}
+function resetFloater(m, initial) {
+  const s = 0.18 + Math.random() * 0.4;
+  m.scale.setScalar(s);
+  m.position.set((Math.random() - 0.5) * 26, initial ? (Math.random() - 0.5) * 22 : -13, -Math.random() * 14 - 2);
+  m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+  m.userData = { speed: 0.4 + Math.random() * 0.8, spin: (Math.random() - 0.5) * 1.5, sway: Math.random() * 6 };
+}
+
+// ---------- Click bursts ----------
+const bursts = [];
+const raycaster = new THREE.Raycaster();
+const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.5);
+function burstAt(point, count = 12, power = 1) {
+  for (let k = 0; k < count; k++) {
+    const mat = mats[Math.floor(Math.random() * mats.length)].clone();
+    mat.transparent = true;
+    const m = new THREE.Mesh(heartGeo, mat);
+    m.position.copy(point);
+    m.scale.setScalar(0.12 + Math.random() * 0.15);
+    const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.2, Math.random() - 0.5).normalize();
+    m.userData = { vel: dir.multiplyScalar((3 + Math.random() * 4) * power), life: 0, max: 1.6 + Math.random() * 0.8, spin: new THREE.Vector3(Math.random() * 4, Math.random() * 4, Math.random() * 4) };
+    scene.add(m);
+    bursts.push(m);
+  }
+  while (bursts.length > 260) { const old = bursts.shift(); scene.remove(old); old.material.dispose(); }
+}
+addEventListener('pointerdown', e => {
+  if (!opened) return;
+  if (e.target.closest('.flip, .btn')) return;
+  const ndc = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = new THREE.Vector3();
+  if (raycaster.ray.intersectPlane(plane, hit)) burstAt(hit, 12);
+});
+
+// ---------- Interaction / state ----------
+let opened = false;
+let progressTarget = 0;
+let mouseX = 0, mouseY = 0;
+addEventListener('pointermove', e => { mouseX = e.clientX / innerWidth - 0.5; mouseY = e.clientY / innerHeight - 0.5; });
+
+document.getElementById('openBtn').addEventListener('click', () => {
+  opened = true;
+  progressTarget = 1;
+  document.getElementById('intro').classList.add('hide');
+  document.body.classList.remove('locked');
+  burstAt(new THREE.Vector3(0, 0, 1.5), 30, 1.2);
+});
+
+document.getElementById('loveBtn').addEventListener('click', () => {
+  heartUniforms.uProgress.value = 0.15;
+  for (let k = 0; k < 6; k++) setTimeout(() => burstAt(new THREE.Vector3((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 4, 1.5), 22, 1.3), k * 180);
+  document.getElementById('finalMsg').classList.add('show');
+});
+
+document.querySelectorAll('.flip').forEach(el => el.addEventListener('click', () => el.classList.toggle('open')));
+
+const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- Birthday countdown ----------
+function tick() {
+  const now = new Date();
+  let bday = new Date(now.getFullYear(), 4, 21);
+  if (now >= new Date(now.getFullYear(), 4, 22)) bday = new Date(now.getFullYear() + 1, 4, 21);
+  let diff = Math.max(0, bday - now);
+  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+  const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+  const s = Math.floor(diff / 1e3);
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = h;
+  document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
+}
+tick(); setInterval(tick, 1000);
+
+// ---------- Loop ----------
+const clock = new THREE.Clock();
+const baseZ = camera.position.z;
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  heartUniforms.uTime.value = t;
+  heartUniforms.uProgress.value += (progressTarget - heartUniforms.uProgress.value) * dt * 0.7;
+
+  // double heartbeat
+  const ph = (t * 1.1) % 1;
+  heartUniforms.uBeat.value = reduceMotion ? 0 : Math.exp(-Math.pow((ph - 0.1) * 18, 2)) + 0.6 * Math.exp(-Math.pow((ph - 0.3) * 18, 2));
+
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const sc = scrollY / maxScroll;
+
+  heartGroup.rotation.y = t * 0.25 + sc * Math.PI * 2;
+  heartGroup.rotation.x = Math.sin(t * 0.4) * 0.08;
+  // drift the heart sideways through the middle sections, back to center at the end
+  const side = isMobile ? 0 : Math.sin(sc * Math.PI) * 3.2;
+  heartGroup.position.x += (side - heartGroup.position.x) * 0.05;
+  heartGroup.position.y = Math.sin(t * 0.8) * 0.15;
+  const s = 1 + (sc > 0.85 ? (sc - 0.85) * 2.5 : 0);
+  heartGroup.scale.setScalar(s);
+
+  camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.04;
+  camera.position.y += (-mouseY * 0.8 - camera.position.y) * 0.04;
+  camera.position.z = baseZ + Math.sin(sc * Math.PI) * 2;
+  camera.lookAt(0, 0, 0);
+
+  stars.rotation.z = t * 0.01;
+
+  for (const m of floaters) {
+    const u = m.userData;
+    m.position.y += u.speed * dt;
+    m.position.x += Math.sin(t + u.sway) * 0.004;
+    m.rotation.y += u.spin * dt;
+    m.rotation.z = Math.sin(t * 0.7 + u.sway) * 0.4;
+    if (m.position.y > 13) resetFloater(m, false);
+  }
+
+  for (let k = bursts.length - 1; k >= 0; k--) {
+    const m = bursts[k], u = m.userData;
+    u.life += dt;
+    u.vel.y += 1.2 * dt;
+    u.vel.multiplyScalar(0.97);
+    m.position.addScaledVector(u.vel, dt);
+    m.rotation.x += u.spin.x * dt; m.rotation.y += u.spin.y * dt;
+    m.material.opacity = Math.max(0, 1 - u.life / u.max);
+    if (u.life > u.max) { scene.remove(m); m.material.dispose(); bursts.splice(k, 1); }
+  }
+
+  pinkLight.position.x = Math.sin(t * 0.5) * 6;
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
